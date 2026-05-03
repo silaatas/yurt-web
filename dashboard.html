@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YurtYS - Yönetici Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <div class="app-layout">
+        <!-- SOL MENÜ -->
+        <aside class="sidebar">
+                        <!-- Sol Menü Logo Alanı -->
+<div class="side-logo-container">
+    <div class="logo-box">
+        <!-- Görselin adını "logo.png" olarak varsayıyorum, sendeki dosya adıyla değiştir -->
+        <img src="YurtYS_logo.png" alt="YurtYS Logo">
+    </div><div class="logo-brand">
+        Yurt<span>YS</span>
+    </div>
+            <nav class="sidebar-menu"> <!-- Navigasyon sınıfı eklendi -->
+                <div class="nav-item active" data-section="panelim">📊 Panelim</div>
+                <div class="nav-item" data-section="ogrenciler">👥 Öğrenciler</div>
+                <div class="nav-item" data-section="arizalar">🛠️ Arızalar</div>
+                <div class="nav-item" data-section="duyurular">📢 Duyurular</div>
+            </nav>
+        </aside>
+
+        <!-- SAĞ İÇERİK ALANI -->
+        <main class="content">
+            <header class="top-nav">
+                <div class="nav-title">
+                    <h2 id="current-title">Yönetici Paneli</h2>
+                    <p id="current-subtitle">Yurt genel durumuna bakış</p>
+                </div>
+                <div class="user-pill">👤 Yönetici</div>
+            </header>
+
+            <!-- 1. BÖLÜM: PANELİM -->
+            <section id="panelim" class="content-section active">
+                <div class="grid-container">
+                    <div class="stat-card green">
+                        <span>👥 Aktif Öğrenci</span>
+                        <h3>124</h3>
+                    </div>
+                    <div class="stat-card red">
+                        <span>⚠️ Toplam Borç</span>
+                        <h3>12.500 ₺</h3>
+                    </div>
+                    
+                    <div class="main-card chart">
+                        <h4>📊 Yurt Doluluk Oranı</h4>
+                        <div class="circle-chart"></div>
+                        <p class="chart-desc">150/200 Yatak Dolu</p>
+                    </div>
+
+                    <div class="main-card announcements">
+                        <div class="card-header">
+                            <h4>📢 Son Duyurular</h4>
+                        </div>
+                        <div class="mini-announcement-list">
+                            <div class="mini-item">
+                                <div class="mini-dot blue"></div>
+                                <div class="mini-content"><h6>Yaz Okulu Kayıtları</h6><small>Bugün, 10:30</small></div>
+                            </div>
+                            <div class="mini-item">
+                                <div class="mini-dot red"></div>
+                                <div class="mini-content"><h6>Su Kesintisi Hakkında</h6><small>Dün, 14:20</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. BÖLÜM: ÖĞRENCİLER -->
+            <section id="ogrenciler" class="content-section">
+                <div class="main-card table-card">
+                    <div class="card-header">
+                        <h4>👥 Kayıtlı Öğrenciler</h4>
+                        <input type="text" id="studentSearch" class="search-input" placeholder="Öğrenci ara...">
+                    </div>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Öğrenci</th>
+                                <th>Oda</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Semih Mert</td><td>102</td><td><span class="badge active">Aktif</span></td><td><button class="edit-btn">Düzenle</button></td></tr>
+                            <tr><td>Elif Demir</td><td>205</td><td><span class="badge active">Aktif</span></td><td><button class="edit-btn">Düzenle</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. BÖLÜM: ARIZALAR -->
+            <section id="arizalar" class="content-section">
+                <div class="main-card table-card">
+                    <div class="card-header"><h4>🛠️ Arıza Bildirimleri</h4></div>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Arıza Tipi</th>
+                                <th>Oda</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🚰 Musluk Sızıntısı</td>
+                                <td>B-12</td>
+                                <td>03.05.2026</td>
+                                <td><span class="badge pending">Beklemede</span></td>
+                                <td><button class="edit-btn">Giderildi</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. BÖLÜM: DUYURULAR -->
+            <section id="duyurular" class="content-section">
+                <div class="main-card">
+                    <h4>📣 Yeni Duyuru Yayınla</h4>
+                    <div class="form-group">
+                        <input type="text" id="annTitle" placeholder="Duyuru Başlığı...">
+                        <textarea id="annMsg" placeholder="Duyuru metni..." rows="4" style="width: 100%;"></textarea>
+                        <button class="submit-btn" style="width: auto; padding: 10px 30px;">Yayınla</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

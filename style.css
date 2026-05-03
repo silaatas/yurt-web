@@ -1,0 +1,605 @@
+/* GLOBAL AYARLAR */
+/* Google Fonts'tan modern 'Inter' fontunu çekiyoruz */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* { 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* Glassmorphism efektini daha kaliteli hale getirelim */
+.main-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+body { background: #0f172a; color: white; min-height: 100vh; }
+
+/* GİRİŞ SAYFASI DÜZENİ */
+.login-page { display: flex; justify-content: center; align-items: center; }
+.login-card { 
+    background: rgba(255,255,255,0.05); 
+    padding: 40px; 
+    border-radius: 25px; 
+    text-align: center;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 380px;
+}
+.main-logo { width: 80px; margin-bottom: 15px; }
+.auth-buttons { display: flex; gap: 10px; margin: 20px 0; }
+.auth-btn { flex: 1; padding: 12px; border-radius: 10px; border: none; cursor: pointer; background: #2563eb; color: white; }
+
+/* DASHBOARD (UYGULAMA) DÜZENİ */
+.app-layout { display: flex; height: 100vh; width: 100vw; }
+.sidebar { width: 260px; background: rgba(15,23,42,0.9); padding: 30px; border-right: 1px solid #1e293b; }
+.content { flex: 1; padding: 40px; overflow-y: auto; }
+
+.grid-container { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px; 
+    margin-top: 30px; 
+}
+
+.main-card { 
+    background: rgba(255,255,255,0.03); 
+    padding: 25px; 
+    border-radius: 20px; 
+    border: 1px solid rgba(255,255,255,0.05); 
+}
+
+/* INPUTLAR */
+input, textarea { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    background: #1e293b; 
+    border: 1px solid #334155; 
+    color: white; 
+    border-radius: 8px; 
+}
+/* Başlangıçta formu gizle ve şeffaf yap */
+.hidden-form {
+    display: none; /* Yer kaplamasın */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Form açıldığında uygulanacak sınıf */
+.form-active {
+    display: block !important;
+    opacity: 1;
+    transform: translateY(0);
+}
+.submit-btn {
+    width: 100%;
+    padding: 18px; /* Daha büyük ve dolgun bir görünüm için padding'i artırdık */
+    margin-top: 20px;
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Canlı yeşil gradyan */
+    color: white;
+    font-size: 18px; /* Yazı boyutunu büyüttük */
+    font-weight: 700; /* Yazıyı daha kalın ve okunaklı yaptık */
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); /* Yeşilimsi yumuşak gölge */
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px); /* Üzerine gelince hafifçe yukarı kalkma efekti */
+    box-shadow: 0 15px 25px rgba(16, 185, 129, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0); /* Tıklayınca basılma hissi */
+}
+/* Dashboard Grafik Alanı */
+.circle-chart {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#3b82f6 70%, #1e293b 0); /* %70 dolu gösterir */
+    margin: 20px auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+/* Grafiğin ortasındaki boşluk */
+.circle-chart::after {
+    content: "%70";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: #111827;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+    color: #3b82f6;
+}
+
+/* Arıza Listesi Tablosu Güzelleştirme */
+.data-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+    transition: 0.2s;
+}
+
+/* Duyuru Gönder Butonu */
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+/* Yan Menü Genel Alanı */
+.sidebar {
+    width: 280px;
+    background: rgba(15, 23, 42, 0.95);
+    padding: 25px 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Kutucuklar arası boşluk */
+}
+
+/* Sidebar içindeki tüm logo alanını kapsayan ana kapı */
+.side-logo-container, .sidebar .side-logo {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 15px !important; /* Boşluğu iyice daralttık */
+    gap: 8px !important;
+}
+
+/* Görselin olduğu kutu - Boyutu buradan kesin olarak sınırlıyoruz */
+.logo-image, .logo-box {
+    width: 45px !important;  /* 80px'den 45px'e çektik */
+    height: 45px !important; /* 80px'den 45px'e çektik */
+    min-width: 45px !important;
+    min-height: 45px !important;
+    background: #fff !important; 
+    border-radius: 8px !important;
+    padding: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Kutu içindeki asıl görsel */
+.logo-image img, .logo-box img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    height: auto !important;
+    width: auto !important;
+}
+
+/* Alt kısımdaki yazı */
+.logo-text-vertical, .logo-brand {
+    font-size: 15px !important; /* Yazıyı da iyice küçülttük */
+    margin-top: 5px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+
+/* Her Bir Menü Kutucuğu */
+.nav-item {
+    padding: 16px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+}
+
+/* Üstüne Gelince (Hover) - Neon Mavi */
+.nav-item:hover {
+    background: rgba(37, 99, 235, 0.1);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transform: translateX(8px); /* Hafif sağa kayma efekti */
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+}
+
+/* Aktif/Tıklanmış Durum - Neon Yeşil (Giriş Butonu Gibi) */
+.nav-item.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.1) 100%);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+/* Tablo Kartı ve Header */
+.student-list-card {
+    margin-top: 30px;
+    grid-column: span 2; /* Tüm genişliği kaplasın */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 250px;
+    margin: 0;
+    padding: 10px 15px;
+    font-size: 13px;
+    border-radius: 20px;
+}
+
+/* Modern Tablo Tasarımı */
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modern-table th {
+    text-align: left;
+    padding: 15px;
+    color: #94a3b8;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.modern-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 14px;
+}
+
+.user-info-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-sm {
+    width: 35px;
+    height: 35px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Tablo Butonu - Neon Dokunuşu */
+.edit-btn {
+    background: transparent;
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    color: #60a5fa;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+}
+/* Bölüm Kontrolü */
+.content-section {
+    display: none; /* Başlangıçta tüm bölümleri gizle */
+    animation: fadeIn 0.4s ease;
+}
+
+.content-section.active {
+    display: block; /* Sadece 'active' olanı göster */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tablo Kartı Genişliği */
+.table-card {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.chart-desc {
+    text-align: center; 
+    font-size: 12px; 
+    color: #94a3b8; 
+    margin-top: 10px;
+}
+/* Duyuru Öğesi Stilleri */
+.announcement-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.announcement-item:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.announcement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.announcement-item h5 {
+    color: #e2e8f0;
+    margin-bottom: 5px;
+}
+
+.announcement-item p {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* Modern Select Menü */
+.modern-select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+}
+/* Mini Duyuru Listesi Stilleri */
+.mini-announcement-list {
+    margin-top: 15px;
+}
+
+.mini-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.mini-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+.mini-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.blue { color: #3b82f6; background: #3b82f6; }
+.red { color: #ef4444; background: #ef4444; }
+.green { color: #10b981; background: #10b981; }
+
+.mini-content h6 {
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.mini-content small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.view-all {
+    font-size: 12px;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+.stat-card {
+    min-height: 100px; /* Kutuların yüksekliğini sabitleyelim */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 15px;
+    color: white; /* Yazıların görünür olduğundan emin olalım */
+}
+
+.stat-card.green {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+}
+
+.stat-card.red {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 10px 20px rgba(239, 68, 68, 0.2);
+}
+/* Öğrenci Paneli Özel Stat Kartları */
+.stat-card.blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+}
+
+.stat-card.yellow {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2);
+}
+
+.student-pill {
+    background: rgba(96, 165, 250, 0.1) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(96, 165, 250, 0.3) !important;
+}
+
+/* Menü Listesi (Yemekhane vb.) */
+.menu-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.menu-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    font-size: 14px;
+}
+/* İzin ve Çamaşırhane Sayfası Ekleri */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.time-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.time-btn:hover {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.time-btn.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+.modern-select {
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+.stat-card.purple {
+    background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+    box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2);
+}
+/* Ödeme Butonu */
+.pay-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+/* Tablo Başlık Düzeni */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Badge (Durum) Renkleri */
+.badge.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+/* Sidebar menü öğeleri için yumuşak geçiş */
+.nav-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 20px; /* Sağa doğru hafif kayma efekti */
+    color: #fff;
+}
+
+.nav-item.active {
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 3px solid #10b981; /* Aktif olanı belirginleştirir */
+}
+
+/* Kartlar için hafif yükselme efekti */
+.stat-card:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.1);
+}
+.modern-table {
+    border-spacing: 0 8px; /* Satırlar arasına boşluk ekler */
+    border-collapse: separate;
+}
+
+.modern-table tr {
+    background: rgba(255, 255, 255, 0.02);
+    transition: 0.2s;
+}
+
+.modern-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Rozetleri (Badge) daha profesyonel yapalım */
+.badge {
+    padding: 6px 12px;
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

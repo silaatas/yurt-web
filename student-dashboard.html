@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YurtYS - Öğrenci Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <div class="app-layout">
+        <aside class="sidebar">
+            <!-- Sol Menü Logo Alanı -->
+<div class="side-logo-container">
+    <div class="logo-box">
+        <!-- Görselin adını "logo.png" olarak varsayıyorum, sendeki dosya adıyla değiştir -->
+        <img src="YurtYS_logo.png" alt="YurtYS Logo">
+    </div>
+    <div class="logo-brand">
+        Yurt<span>YS</span>
+    </div>
+</div>
+            <nav class="sidebar-menu">
+                <div class="nav-item active" data-section="ozet">🏠 Özetim</div>
+                <div class="nav-item" data-section="izin">📝 İzin Al</div>
+                <div class="nav-item" data-section="camasir">🧺 Çamaşırhane</div>
+                <div class="nav-item" data-section="ariza">🛠️ Arıza Bildir</div>
+                <!-- Önemli: Buton artık doğru menü grubunun içinde -->
+                <div class="nav-item" data-section="odemeler">💳 Ödemelerim</div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-nav">
+                <div class="nav-title">
+                    <h2 id="current-title">Hoş Geldin, Sıla!</h2>
+                    <p id="current-subtitle">Gaziantep İslam Bilim ve Teknoloji Üniversitesi Öğrenci Paneli</p>
+                </div>
+                <div class="user-pill student-pill">🎓 Öğrenci</div>
+            </header>
+
+            <!-- 1. BÖLÜM: ÖZETİM -->
+            <section id="ozet" class="content-section active">
+                <div class="grid-container">
+                    <div class="stat-card blue">
+                        <span>🛏️ Odanız</span>
+                        <h3>B-102</h3>
+                    </div>
+                    <div class="stat-card yellow">
+                        <span>💳 Kantin Bakiyesi</span>
+                        <h3>185.50 ₺</h3>
+                    </div>
+                    
+                    <div class="main-card">
+                        <h4>🍽️ Günün Menüsü</h4>
+                        <ul class="menu-list">
+                            <li>🥣 Süzme Mercimek</li>
+                            <li>🍲 Gaziantep Usulü Dolma</li>
+                            <li>🍚 Pirinç Pilavı</li>
+                            <li>🥣 Cacık</li>
+                        </ul>
+                    </div>
+
+                    <div class="main-card">
+                        <h4>🧺 Makine Durumları</h4>
+                        <div class="mini-announcement-list">
+                            <div class="mini-item">
+                                <div class="mini-dot green"></div>
+                                <div class="mini-content"><h6>Makine #1 - Boş</h6><small>Hemen kullanabilirsin</small></div>
+                            </div>
+                            <div class="mini-item">
+                                <div class="mini-dot red"></div>
+                                <div class="mini-content"><h6>Makine #2 - Çalışıyor</h6><small>Kalan: 24 dakika</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card purple" style="margin-top: 20px; width: fit-content; min-width: 250px;">
+                    <span>📅 Kalan İzin Hakkı</span>
+                    <h3>12 / 15 Gün</h3>
+                </div>
+            </section>
+
+            <!-- 2. BÖLÜM: İZİN FORMU -->
+            <section id="izin" class="content-section">
+                <div class="main-card">
+                    <h4>📝 Dijital İzin Formu</h4>
+                    <div class="form-group">
+                        <label>İzin Türü</label>
+                        <select class="modern-select">
+                            <option>Evci İzni (Hafta Sonu)</option>
+                            <option>Özel İzin</option>
+                        </select>
+                        <label>Gidiş Tarihi</label>
+                        <input type="date" class="search-input">
+                        <label>Açıklama</label>
+                        <textarea placeholder="İzin gerekçesini yazınız..." rows="3" style="width: 100%;" class="search-input"></textarea>
+                        <button class="submit-btn">İzni Onaya Gönder</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. BÖLÜM: ÇAMAŞIRHANE -->
+            <section id="camasir" class="content-section">
+                <div class="main-card table-card">
+                    <h4>🧺 Randevu Sistemi</h4>
+                    <p style="color: #94a3b8; font-size: 13px; margin-bottom: 20px;">Bugün için uygun saatler:</p>
+                    <div class="time-slots">
+                        <button class="time-btn">14:00 - 15:30</button>
+                        <button class="time-btn active">16:00 - 17:30</button>
+                        <button class="time-btn">18:00 - 19:30</button>
+                    </div>
+                    <button class="submit-btn" style="margin-top: 20px;">Randevuyu Onayla</button>
+                </div>
+            </section>
+
+            <!-- 4. BÖLÜM: ARIZA BİLDİR -->
+            <section id="ariza" class="content-section">
+                <div class="main-card">
+                    <h4>🛠️ Yeni Arıza Bildirimi</h4>
+                    <div class="form-group">
+                        <input type="text" id="issueTitle" placeholder="Arıza nedir? (Örn: Musluk bozuk)">
+                        <textarea placeholder="Detaylı açıklama..." rows="3" style="width: 100%;"></textarea>
+                        <button class="submit-btn" onclick="sendReport()">Bildirimi Gönder</button>
+                    </div>
+                </div>
+
+                <div class="main-card table-card" style="margin-top: 20px;">
+                    <h4>📋 Geçmiş Bildirimlerim</h4>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Konu</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>İnternet Bağlantısı</td>
+                                <td>01.05.2026</td>
+                                <td><span class="badge active">Çözüldü</span></td>
+                            </tr>
+                            <tr>
+                                <td>Lamba Değişimi</td>
+                                <td>03.05.2026</td>
+                                <td><span class="badge pending">İşlemde</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. BÖLÜM: ÖDEMELERİM -->
+            <section id="odemeler" class="content-section">
+                <div class="grid-container" style="margin-bottom: 20px;">
+                    <div class="stat-card blue">
+                        <span>💰 Toplam Borç</span>
+                        <h3>4.500 ₺</h3>
+                    </div>
+                    <div class="stat-card green">
+                        <span>✅ Ödenen Toplam</span>
+                        <h3>18.000 ₺</h3>
+                    </div>
+                </div>
+
+                <div class="main-card table-card">
+                    <div class="card-header">
+                        <h4>💳 Ödeme Planı ve Geçmişi</h4>
+                    </div>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Açıklama</th>
+                                <th>Vade Tarihi</th>
+                                <th>Tutar</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mayıs Ayı Yurt Ücreti</td>
+                                <td>15.05.2026</td>
+                                <td>2.250 ₺</td>
+                                <td><span class="badge pending">Beklemede</span></td>
+                                <td><button class="pay-btn">Öde</button></td>
+                            </tr>
+                            <tr>
+                                <td>Nisan Ayı Yurt Ücreti</td>
+                                <td>15.04.2026</td>
+                                <td>2.250 ₺</td>
+                                <td><span class="badge active">Ödendi</span></td>
+                                <td><small>Makbuz İndir</small></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

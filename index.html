@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YurtYS - Giriş</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="glass-container">
+        <div class="login-card">
+            <img src="YurtYS_logo.png" alt="Logo" class="main-logo">
+            <h1>YurtYS</h1>
+            <p>Yurt Yönetim Sistemine Hoş Geldiniz.</p>
+            <h3 id="login-title">Giriş Türü Seçiniz</h3>
+            
+            <div class="auth-buttons">
+                <!-- Fonksiyon adını script.js ile eşitledim -->
+                <button class="auth-btn" onclick="handleRoleSelection('student')">🎓 ÖĞRENCİ</button>
+                <button class="auth-btn" onclick="handleRoleSelection('admin')">🔑 YÖNETİCİ</button>
+            </div>
+
+            <div id="login-form" class="hidden-form">
+                <input type="email" placeholder="E-posta adresiniz">
+                <input type="password" placeholder="Şifreniz">
+                <!-- ID eklendi: login-trigger-btn -->
+                <button type="button" class="submit-btn" id="login-trigger-btn">Giriş Yap</button> 
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
